@@ -24,5 +24,5 @@ PKG_3_DEST=package/new/luci-app-nginx-proxy
 # 自研：设备端生成 SSH 密钥，私钥一次性领取
 PKG_4_NAME=luci-app-device-key
 PKG_4_REPO=https://github.com/yimgruui/luci-app-device-key
-PKG_4_COMMIT=070ecc5fb24ac4da18134372cde3778ae1b3f9d1
+PKG_4_COMMIT=93ea7f470ca51d57863c51ae019a498bd3d75c80
 PKG_4_DEST=package/new/luci-app-device-key
