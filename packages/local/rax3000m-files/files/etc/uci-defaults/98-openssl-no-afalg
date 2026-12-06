@@ -1,0 +1,11 @@
+#!/bin/sh
+# OpenSSL 3.5 + AF_ALG engine 会在每次 TLS 初始化时打印
+# "cipher_init: Warning: Cannot set fallback key"，把 logread 刷满。
+# 关闭 afalg engine，保留 devcrypto；OpenSSL 自动回退到软件实现。
+[ -n "$IPKG_INSTROOT" ] && exit 0
+
+uci -q get openssl.afalg >/dev/null || exit 0
+uci set openssl.afalg.enabled='0'
+uci commit openssl
+
+exit 0

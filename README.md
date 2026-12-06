@@ -262,6 +262,8 @@ cp devices/rax3000m-nand/series      devices/my-router/
 - 生成并验证专属 SSH 密钥后，关闭 dropbear 密码登录；
 - 不要把 LuCI 直接暴露到公网；必须暴露时至少加一层认证；
 - 反代规则只放行真正需要的端口，「允许公网访问」只做防火墙放行，不做访问控制；
+- 固件默认给 WAN zone 开 `1/minute` 的丢弃日志，便于观察扫描；不想记录可在 LuCI/uci 关闭；
+- 默认关闭 OpenSSL 的 AF_ALG engine，避免 nginx 在 OpenSSL 3.5 下反复打印 `cipher_init` 警告；
 - 定期更新基座与外部包，关注 `bump-external` 的提交与构建结果。
 
 ## 许可

@@ -1,0 +1,25 @@
+#!/bin/sh
+# WAN zone 被丢弃的包记一条限速日志，便于观察扫描；默认 1/minute，
+# 避免把 logread 的 512 KB 环形缓冲刷满。已有配置不覆盖。
+[ -n "$IPKG_INSTROOT" ] && exit 0
+
+. /lib/functions.sh
+
+zone=""
+find_wan() {
+	local name
+	config_get name "$1" name
+	[ "$name" = "wan" ] && zone="$1"
+}
+
+config_load firewall
+config_foreach find_wan zone
+[ -n "$zone" ] || exit 0
+
+config_get log "$zone" log
+config_get limit "$zone" log_limit
+[ -n "$log" ] || uci set firewall."$zone".log='1'
+[ -n "$limit" ] || uci set firewall."$zone".log_limit='1/minute'
+uci commit firewall
+
+exit 0

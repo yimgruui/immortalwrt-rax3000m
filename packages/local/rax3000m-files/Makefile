@@ -5,13 +5,15 @@
 #   /etc/pcdn-detect/pcdn-detect.toml           ← 调优后的检测配置（conffile）
 #   /etc/uci-defaults/99-rax3000m-files         ← 首次启动对齐 UCI（pcdn / DNS / 时区）
 #   /etc/uci-defaults/96-legacy-ssh-key         ← 删掉旧镜像带过来的全局兜底公钥
+#   /etc/uci-defaults/97-firewall-log-limit     ← WAN zone 丢弃日志限速 1/minute
+#   /etc/uci-defaults/98-openssl-no-afalg       ← 关闭有告警的 AF_ALG engine
 #   /www/luci-static/argon/background/rax3000m.jpg ← argon 3.x 登录背景（目录扫描，取唯一图片）
 #
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=rax3000m-files
 PKG_VERSION:=1.0.0
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 PKG_LICENSE:=GPL-3.0-or-later
 PKG_MAINTAINER:=yimgruui
@@ -54,6 +56,8 @@ define Package/rax3000m-files/install
 	$(INSTALL_DIR) $(1)/etc/uci-defaults
 	$(INSTALL_BIN) $(CURDIR)/files/etc/uci-defaults/99-rax3000m-files $(1)/etc/uci-defaults/99-rax3000m-files
 	$(INSTALL_BIN) $(CURDIR)/files/etc/uci-defaults/96-legacy-ssh-key $(1)/etc/uci-defaults/96-legacy-ssh-key
+	$(INSTALL_BIN) $(CURDIR)/files/etc/uci-defaults/97-firewall-log-limit $(1)/etc/uci-defaults/97-firewall-log-limit
+	$(INSTALL_BIN) $(CURDIR)/files/etc/uci-defaults/98-openssl-no-afalg $(1)/etc/uci-defaults/98-openssl-no-afalg
 	$(INSTALL_DIR) $(1)/www/luci-static/argon/background
 	$(INSTALL_DATA) $(CURDIR)/files/www/luci-static/argon/background/rax3000m.jpg $(1)/www/luci-static/argon/background/rax3000m.jpg
 endef
