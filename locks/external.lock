@@ -7,7 +7,7 @@ COUNT=4
 
 PKG_1_NAME=openwrt-nikki
 PKG_1_REPO=https://github.com/nikkinikki-org/OpenWrt-nikki
-PKG_1_COMMIT=aaf46bf02a9ab2b5a8ab3fcaa5f84c99e56585bf
+PKG_1_COMMIT=9fa518b7a188081855ee070eb9c1cb0dca59ccb7
 PKG_1_DEST=package/new/OpenWrt-nikki
 
 PKG_2_NAME=luci-app-pcdn-detector
